@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HabitGrid — offline habit tracker</title>
+  <meta name="description" content="An offline-first habit tracker with a 12-week contribution-style grid. Data stays in your browser.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<main class="shell">
+  <header class="top">
+    <div>
+      <p class="eyebrow">offline habit tracker</p>
+      <h1>HabitGrid</h1>
+      <p class="lede">A year of small wins, one square at a time. Everything stays in your browser.</p>
+    </div>
+    <button id="theme-btn" class="ghost" type="button">Theme: auto</button>
+  </header>
+
+  <section class="panel add-panel" aria-labelledby="add-heading">
+    <h2 id="add-heading" class="sr-only">Add a habit</h2>
+    <form id="habit-form" autocomplete="off">
+      <label class="sr-only" for="habit-name">Habit name</label>
+      <input id="habit-name" type="text" maxlength="40" placeholder="e.g. Read 20 pages" required>
+      <div id="palette" class="palette" role="group" aria-label="Habit color"></div>
+      <button type="submit" class="primary">Add habit</button>
+    </form>
+    <p id="form-error" class="error" role="alert"></p>
+  </section>
+
+  <section id="empty" class="empty panel">
+    <h2>No habits yet</h2>
+    <p>Add one above, or start with three simple ones. Each habit gets a 12-week grid you can fill in with a click.</p>
+    <button id="sample-btn" class="primary" type="button">Add starter habits</button>
+  </section>
+
+  <section id="list" class="list" aria-label="Habits"></section>
+
+  <footer class="foot">
+    <p>Last 12 weeks · saved locally in this browser</p>
+    <div class="foot-actions">
+      <button id="export-btn" class="ghost" type="button">Export JSON</button>
+      <label class="ghost file-label">Import JSON<input id="import-input" type="file" accept="application/json,.json" hidden></label>
+      <button id="clear-btn" class="ghost danger" type="button">Reset all</button>
+    </div>
+  </footer>
+</main>
+<script src="logic.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
